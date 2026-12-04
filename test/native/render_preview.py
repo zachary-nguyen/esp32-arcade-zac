@@ -31,7 +31,7 @@ for p in sorted(out.glob('*.ppm')):
         assert len(number_lines)==expected_count, f'Incorrect visible entry count: {p.stem}: {number_lines}'
         expected='12345' if p.stem=='menu_page_1_foundry' else '678'
         assert ''.join(line.split('|')[-1] for line in number_lines)==expected, f'Incorrect page entries: {p.stem}'
-        assert any(row.endswith('|BLOCKY') and row.split('|')[3]=='2' for row in labels), 'Menu must have branded header'
+        assert any(row.endswith('|TCG') and row.split('|')[3]=='2' for row in labels), 'Menu must have branded header'
         # The 14-pixel glyphs are rasterized by C++ (not captured as stub text); confirm
         # a significant count of near-white on-screen pixels in the list body.
         rgb=im.crop((47,23,204,115))

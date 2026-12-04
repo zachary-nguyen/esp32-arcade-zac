@@ -113,43 +113,49 @@ void menuPixelText(TFT_eSprite& sprite, const char* text,int x,int y,uint16_t in
 }
 
 // Distinct silhouettes provide immediate recognition even at 1.14-inch size.
-void menuGameIcon(TFT_eSprite& sprite, GameId type,int x,int y,uint16_t color){
- switch(type){
-  case GameId::Bird:
+// Codes 0-5 mirror game::GameId (native menu); 6 is the TCG tracker; 255 and
+// anything else render the generic add-box used by portal and uploads.
+void menuGameIcon(TFT_eSprite& sprite, uint8_t icon,int x,int y,uint16_t color){
+ switch(icon){
+  case 0: // GameId::Bird
    sprite.fillRect(x+2,y+6,11,7,color);
    sprite.fillRect(x+5,y+3,6,3,color);
    sprite.fillRect(x,y+7,5,5,col(0xE1F5FF));
    sprite.fillRect(x+13,y+8,3,3,col(0xFFD775));
    sprite.drawPixel(x+10,y+5,col(0x17243A));break;
-  case GameId::Dino:
+  case 1: // GameId::Dino
    sprite.fillRect(x+5,y+2,9,8,color);
    sprite.fillRect(x+3,y+8,8,6,color);
    sprite.fillRect(x,y+10,4,2,color);
    sprite.fillRect(x+5,y+14,2,2,color);
    sprite.fillRect(x+10,y+14,2,2,color);
    sprite.drawPixel(x+11,y+4,col(0x15223A));break;
-  case GameId::Stack:
+  case 2: // GameId::Stack
    sprite.fillRect(x+2,y+12,12,4,color);
    sprite.fillRect(x+4,y+8,10,4,col(0xF6E0FF));
    sprite.fillRect(x+5,y+4,8,4,color);
    sprite.fillRect(x+7,y,5,4,col(0xF6E0FF));break;
-  case GameId::Tetris:
+  case 3: // GameId::Tetris
    sprite.fillRect(x,y+5,5,5,color);
    sprite.fillRect(x+5,y+5,5,5,color);
    sprite.fillRect(x+10,y+5,5,5,color);
    sprite.fillRect(x+5,y,5,5,color);break;
-  case GameId::Shooter:
+  case 4: // GameId::Shooter
    sprite.fillRect(x+6,y,4,6,color);
    sprite.fillRect(x+3,y+6,10,6,color);
    sprite.fillRect(x,y+10,4,5,color);
    sprite.fillRect(x+12,y+10,4,5,color);
    sprite.fillRect(x+6,y+13,4,3,col(0xFFF0A9));break;
-  case GameId::Racing:
+  case 5: // GameId::Racing
    sprite.fillRect(x+5,y,6,16,color);
    sprite.fillRect(x+3,y+3,10,10,color);
    sprite.fillRect(x+5,y+5,6,4,col(0x192A40));
    sprite.fillRect(x,y+3,3,4,col(0xF6F1D5));
    sprite.fillRect(x+13,y+10,3,4,col(0xF6F1D5));break;
+  case 6: // TCG point tracker: two counters, blue left / red right.
+   sprite.drawRect(x+2,y+3,5,10,color);
+   sprite.drawRect(x+9,y+3,5,10,col(0xFF5A5A));
+   sprite.fillRect(x+7,y+7,2,2,col(0x8EA5C2));break;
   default:
    sprite.drawRect(x+1,y+2,14,12,color); sprite.fillRect(x+4,y+7,8,2,color); sprite.fillRect(x+7,y+4,2,8,color); break;
  }
@@ -857,8 +863,8 @@ void Renderer::selectionMenu(uint8_t cursor,uint8_t count,const MenuItem* pageIt
  g.fillRect(0,0,3,20,col(0x4AE0D5));
  g.fillRect(9,5,4,4,col(0x60E4D6));
  g.fillRect(9,11,4,4,col(0xF9D477));
- g.setTextColor(col(0xF4F7FA),dark);g.drawString("BLOCKY",18,1,2);
- g.setTextColor(col(0x90ADCD),dark);g.drawString("ARCADE",105,6,1);
+ g.setTextColor(col(0xF4F7FA),dark);g.drawString("TCG",18,1,2);
+ g.setTextColor(col(0x90ADCD),dark);g.drawString("TRACKER",57,6,1);
  batteryIcon(dark,181);
  // Slim, continuous progress track with one illuminated half.
  g.fillRect(0,20,240,2,col(0x263B55));
@@ -889,7 +895,7 @@ void Renderer::selectionMenu(uint8_t cursor,uint8_t count,const MenuItem* pageIt
   g.setTextColor(digit,fill);
   char number[4];snprintf(number,sizeof(number),"%u",unsigned(i+1));
   g.drawString(number,10,y+5,1);
-  menuGameIcon(g,static_cast<GameId>(item.icon),25,y+1,item.accent);
+  menuGameIcon(g,item.icon,25,y+1,item.accent);
   menuPixelText(g,item.title,47,y+2,chosen?col(0xFFFFFF):ink);
  }
  // Compact control hints, two page lights, unambiguous current-page number.

@@ -7,6 +7,9 @@ from pathlib import Path
 PACKAGES = ("tcg_tracker",)
 ORIENTATION = {"landscape": "Landscape", "portrait": "Portrait"}
 CONTROLS = {"action_only": "ActionOnly", "tetris": "Tetris", "shooter": "Shooter", "racing": "Racing", "rhythm": "Rhythm"}
+# Row icon codes drawn by menuGameIcon (src/Renderer.cpp). 0-5 mirror the
+# native game::GameId sprites; 6 is the TCG tracker's two-counter glyph.
+ICON = {"tracker": 6}
 
 
 def rgb565(value):
@@ -46,11 +49,14 @@ def generate(root, output):
                 raise ValueError(f"Invalid or duplicate score key: {key}")
             if legacy:
                 score_keys.add(key)
+            icon = ICON.get(world.get("menu_icon"))
+            if icon is None:
+                raise ValueError(f"Unknown menu icon: {folder}/{world['id']}")
             title = world.get("menu_title", world["title"]).upper()
             fields = [
                 json.dumps(manifest["id"]), json.dumps(title), json.dumps(key), json.dumps(world["id"]),
                 str(world["variant"]), "Orientation::" + ORIENTATION[world["orientation"]],
-                "ControlProfile::" + CONTROLS[world["controls"]], str(index),
+                "ControlProfile::" + CONTROLS[world["controls"]], str(icon),
                 hex(rgb565(world["menu_accent"])), str(index), "255", name, f"{name}+sizeof({name})", "true" if legacy else "false",
             ]
             rows.append("  {" + ",".join(fields) + "},")

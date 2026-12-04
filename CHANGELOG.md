@@ -1,6 +1,13 @@
 # Blocky Arcade changelog
 
 
+## Upcoming — TCG menu branding
+
+- Rebranded the shared game-menu header from BLOCKY / ARCADE to a TCG / TRACKER wordmark (the native reference build shares the header and follows along).
+- Replaced the old game-family sprite shown on the tracker's menu row (it previously inherited the bird icon from the package index) with a dedicated two-counter glyph: blue left counter, red right counter. Menu icon codes now come from the manifest's `menu_icon` field instead of the package index; the native menu's six sprites and the generic add-box used for the INSTALL GAMES row are unchanged.
+- Synced `docs/MENU_DESIGN.md`, the menu preview checks and the built-in catalog test.
+- Extended the idle deep-sleep timeout from 60 seconds to five minutes (a long TCG turn) via `cfg::DeepSleepAfterMs`; the native reference build's sleep follows the same constant while keeping its own 30-second screensaver stage.
+
 ## Upcoming — Dedicated TCG point tracker
 
 - Replaced all eleven built-in Lua game packages with a single dedicated utility: the **TCG point tracker** (`games/tcg_tracker/`) — two independent 0-9 counters, one per button, wrapping 9 -> 0; a short both-button tap resets both scores to zero, holding both does nothing.

@@ -32,7 +32,7 @@ There is no score, best score or game over — this is a utility, not a game.
 The host's high-score slot stays at 0 and no record is ever reported. Counter
 values persist for the power session (they survive a menu round trip and are
 restored from the package session when reselected) but not a reboot or deep
-sleep: the board sleeps after 60 seconds without a button press, and counters
+sleep: the board sleeps after five minutes without a button press, and counters
 restart at 0-0 on wake. Pressing either button during a match keeps the board
 awake.
 

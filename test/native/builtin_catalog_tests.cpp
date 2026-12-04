@@ -18,12 +18,13 @@ int main() {
   const char* ids[]={"points"};
   const char* packages[]={"tcg_tracker"};
   const uint8_t groups[]={0};
+  const uint8_t icons[]={6};
   const uint32_t colors[]={0x57CFF7};
   const ControlProfile profiles[]={ControlProfile::Tetris};
   assert(catalog.count()==1&&GameCatalog::BuiltinPackages==1);
   for(uint8_t i=0;i<catalog.count();++i) {
     GameChoice c{};
-    assert(catalog.get(i,c)&&c.isBuiltin()&&c.builtin==groups[i]&&c.icon==groups[i]);
+    assert(catalog.get(i,c)&&c.isBuiltin()&&c.builtin==groups[i]&&c.icon==icons[i]);
     assert(std::strcmp(c.title,titles[i])==0&&std::strcmp(c.scoreKey,keys[i])==0);
     assert(std::strcmp(c.worldId,ids[i])==0&&std::strcmp(c.packageId,packages[i])==0);
     assert(c.variant==0);

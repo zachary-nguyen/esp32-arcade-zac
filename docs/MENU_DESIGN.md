@@ -2,7 +2,7 @@
 
 The original ST7789 has only 240×135 pixels. The v6.10 menu uses the full landscape panel while keeping the entire list visible within two pages.
 
-- Header (y=0–21): BLOCKY ARCADE wordmark, battery capacity, page-progress strip.
+- Header (y=0–21): TCG TRACKER wordmark, battery capacity, page-progress strip.
 - Five option rows (y=23–112): each 18 pixels tall, each with number, game-type icon, **14-pixel-high custom bitmap text**, and a distinct accent color. Selected row has a brighter outline and right-side selection glyph.
 - Footer (y=115–134): button hints A NEXT, B PLAY, two page lights, numeric page indicator.
 - Page 1: BIRD MEADOW, BIRD NETHER, DINO BADLANDS, DINO MOONBASE, TOWER FOUNDRY.
