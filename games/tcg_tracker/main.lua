@@ -52,15 +52,22 @@ local function fill(x,y,w,h,c) arcade.fill_rect(x,y,w,h,rgb(c)) end
 local function rect(x,y,w,h,c) arcade.draw_rect(x,y,w,h,rgb(c)) end
 local function text(x,y,font,align,fg,bg,s) arcade.text(x,y,font,align,rgb(fg),rgb(bg),s) end
 
--- Draw one digit into a 56x96 cell using 10px strokes. Unlit segments stay
--- faintly visible so both counters read as a stable scoreboard; the caller
--- passes a brighter color while a press highlight is running.
-local function digit(value,x0,y0,base)
+-- Draw one digit into a 56x104 cell using 10px strokes. The geometry is
+-- 180-degree self-symmetric, so flip=true mirrors every segment about the
+-- cell center and the player across the table reads the digit upright.
+-- Unlit segments stay faintly visible for a stable scoreboard look.
+local function digit(value,x0,y0,base,flip)
   local segs=SEGMENTS[value+1]
   local geometry={
-    {x0+3,y0,50,10},{x0+46,y0+4,10,39},{x0+46,y0+53,10,39},{x0+3,y0+86,50,10},
-    {x0,y0+53,10,39},{x0,y0+4,10,39},{x0+3,y0+43,50,10}
+    {x0+3,y0,50,10},{x0+46,y0+4,10,42},{x0+46,y0+58,10,42},{x0+3,y0+94,50,10},
+    {x0,y0+58,10,42},{x0,y0+4,10,42},{x0+3,y0+47,50,10}
   }
+  if flip then
+    for i=1,7 do
+      local g=geometry[i]
+      g[1],g[2]=2*x0+56-g[1]-g[3],2*y0+104-g[2]-g[4]
+    end
+  end
   for i=1,7 do fill(geometry[i][1],geometry[i][2],geometry[i][3],geometry[i][4],0x1B2A44) end
   for i=1,7 do
     if segs[i]==1 then fill(geometry[i][1],geometry[i][2],geometry[i][3],geometry[i][4],base) end
@@ -80,33 +87,27 @@ local function battery()
 end
 
 local function render()
-  local leftColor=pulseLeft>0 and 0xE9FFF4 or 0x69EAA9
-  local rightColor=pulseRight>0 and 0xE9F8FF or 0x57CFF7
+  -- Blue faces the owner; red is drawn rotated for the player across.
+  local leftColor=pulseLeft>0 and 0xEAF6FF or 0x57CFF7
+  local rightColor=pulseRight>0 and 0xFFE3E3 or 0xFF5A5A
   arcade.clear(rgb(0x101525))
   if state==READY then
-    -- Ready card only: title, battery and the control hints live here,
-    -- not in the game. A top-level fill of the footer keeps the hint bar.
+    -- Ready card only: title, battery and the control hints live here.
     fill(0,0,240,18,header); fill(0,18,240,2,0x57CFF7)
     text(4,3,2,0,0xE3F3FF,header,"TCG TRACKER")
     battery()
-    fill(0,120,240,15,header)
-    text(120,125,1,1,0xC7D6EA,header,"A:+1  B:+1  BOTH:RESET")
     fill(68,26,104,84,0x17243B); rect(68,26,104,84,0x57CFF7)
     text(120,34,2,1,0xFFE085,0x17243B,"TCG TRACKER")
-    text(120,58,1,1,white,0x17243B,"A: LEFT +1")
-    text(120,71,1,1,white,0x17243B,"B: RIGHT +1")
+    text(120,58,1,1,white,0x17243B,"A: BLUE +1")
+    text(120,71,1,1,white,0x17243B,"B: RED +1")
     text(120,84,1,1,white,0x17243B,"BOTH TAP: RESET 0")
     text(120,97,1,1,0x8AE4C6,0x17243B,"TAP A/B: START")
     return
   end
-  -- Scoreboard only: no title bar and no battery while playing.
-  fill(119,4,2,112,0x25334A)
-  text(60,4,2,1,leftColor,0x101525,"P1")
-  text(180,4,2,1,rightColor,0x101525,"P2")
-  digit(left,32,22,leftColor)
-  digit(right,152,22,rightColor)
-  fill(0,120,240,15,header)
-  text(120,125,1,1,0xC7D6EA,header,"A:+1  B:+1  BOTH:RESET")
+  -- Scoreboard only: no title, no battery, no labels, no hint bar.
+  fill(119,0,2,135,0x25334A)
+  digit(left,32,15,leftColor,false)
+  digit(right,152,15,rightColor,true)
 end
 
 return {

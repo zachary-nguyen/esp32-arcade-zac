@@ -30,10 +30,12 @@ The lilygo-t-display target is the original silent C++ reference build.
 
 Cold boot highlights option 1 (TCG Tracker) at the top of page 1. Top cycles,
 bottom selects and starts; press reset to return to the menu. The tracker is
-landscape: top adds one point to the left player, bottom adds one point to
-the right player, each counter wraps 9 -> 0, and a short both-button tap
-resets both to zero. While playing, the screen shows only the two counters
-and the hint bar — no title or battery (those live on the ready card). The
+landscape: top adds one point to the blue counter (left, upright — the
+owner's), bottom adds one point to the red counter (right, drawn rotated
+180° so the player across the table reads it upright), each counter wraps
+9 -> 0, and a short both-button tap resets both to zero. While playing, the
+screen shows only the two digits — no title, battery, labels or hint bar
+(those live on the ready card). The
 battery gauge and the 60-second inactivity deep sleep are retained; the
 Oscar screensaver stage is removed, so the game runs uninterrupted until
 sleep. The normal screen uses the same 16-bit framebuffer, with the previous

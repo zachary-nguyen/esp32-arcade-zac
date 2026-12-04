@@ -6,17 +6,18 @@ overflowing back to 0 — one button per player.
 
 ## Objective
 
-Replace pen-and-paper life or point counting during a TCG match. The device
-shows both scores side by side as large seven-segment digits — while playing,
-the screen is just the two counters and a hint bar (no title, no battery;
-those stay on the ready card).
+Replace pen-and-paper life or point counting during a TCG match. The two
+players sit facing each other: the **blue** counter on the left is upright
+for the device's owner, and the **red** counter on the right is drawn
+rotated 180° so the player across the table reads it right-side-up. During
+play the screen is nothing but the two large seven-segment counters.
 
 ## Controls
 
 | Input | Effect |
 |---|---|
-| **Top button (A)** | +1 point to the left player (P1); wraps 9 → 0 |
-| **Bottom button (B)** | +1 point to the right player (P2); wraps 9 → 0 |
+| **Top button (A)** | +1 point to the **blue** counter (left, upright — yours); wraps 9 → 0 |
+| **Bottom button (B)** | +1 point to the **red** counter (right, rotated to face your opponent); wraps 9 → 0 |
 | **Short both-button tap** | Resets both counters to 0 (new match) |
 | Hold both buttons | Nothing (the held chord is deliberately ignored) |
 
