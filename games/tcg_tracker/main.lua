@@ -52,14 +52,14 @@ local function fill(x,y,w,h,c) arcade.fill_rect(x,y,w,h,rgb(c)) end
 local function rect(x,y,w,h,c) arcade.draw_rect(x,y,w,h,rgb(c)) end
 local function text(x,y,font,align,fg,bg,s) arcade.text(x,y,font,align,rgb(fg),rgb(bg),s) end
 
--- Draw one digit into a 44x72 cell using 8px strokes. Unlit segments stay
+-- Draw one digit into a 56x96 cell using 10px strokes. Unlit segments stay
 -- faintly visible so both counters read as a stable scoreboard; the caller
 -- passes a brighter color while a press highlight is running.
 local function digit(value,x0,y0,base)
   local segs=SEGMENTS[value+1]
   local geometry={
-    {x0+2,y0,40,8},{x0+36,y0+2,8,30},{x0+36,y0+40,8,30},{x0+2,y0+64,40,8},
-    {x0,y0+40,8,30},{x0,y0+2,8,30},{x0+2,y0+32,40,8}
+    {x0+3,y0,50,10},{x0+46,y0+4,10,39},{x0+46,y0+53,10,39},{x0+3,y0+86,50,10},
+    {x0,y0+53,10,39},{x0,y0+4,10,39},{x0+3,y0+43,50,10}
   }
   for i=1,7 do fill(geometry[i][1],geometry[i][2],geometry[i][3],geometry[i][4],0x1B2A44) end
   for i=1,7 do
@@ -83,24 +83,30 @@ local function render()
   local leftColor=pulseLeft>0 and 0xE9FFF4 or 0x69EAA9
   local rightColor=pulseRight>0 and 0xE9F8FF or 0x57CFF7
   arcade.clear(rgb(0x101525))
-  fill(0,0,240,18,header); fill(0,18,240,2,0x57CFF7)
-  text(4,3,2,0,0xE3F3FF,header,"TCG TRACKER")
-  battery()
-  fill(119,22,2,98,0x25334A)
-  text(60,23,2,1,leftColor,0x101525,"P1")
-  text(180,23,2,1,rightColor,0x101525,"P2")
-  digit(left,38,44,leftColor)
-  digit(right,158,44,rightColor)
-  fill(0,120,240,15,header)
-  text(120,125,1,1,0xC7D6EA,header,"A:+1  B:+1  BOTH:RESET")
   if state==READY then
+    -- Ready card only: title, battery and the control hints live here,
+    -- not in the game. A top-level fill of the footer keeps the hint bar.
+    fill(0,0,240,18,header); fill(0,18,240,2,0x57CFF7)
+    text(4,3,2,0,0xE3F3FF,header,"TCG TRACKER")
+    battery()
+    fill(0,120,240,15,header)
+    text(120,125,1,1,0xC7D6EA,header,"A:+1  B:+1  BOTH:RESET")
     fill(68,26,104,84,0x17243B); rect(68,26,104,84,0x57CFF7)
     text(120,34,2,1,0xFFE085,0x17243B,"TCG TRACKER")
     text(120,58,1,1,white,0x17243B,"A: LEFT +1")
     text(120,71,1,1,white,0x17243B,"B: RIGHT +1")
     text(120,84,1,1,white,0x17243B,"BOTH TAP: RESET 0")
     text(120,97,1,1,0x8AE4C6,0x17243B,"TAP A/B: START")
+    return
   end
+  -- Scoreboard only: no title bar and no battery while playing.
+  fill(119,4,2,112,0x25334A)
+  text(60,4,2,1,leftColor,0x101525,"P1")
+  text(180,4,2,1,rightColor,0x101525,"P2")
+  digit(left,32,22,leftColor)
+  digit(right,152,22,rightColor)
+  fill(0,120,240,15,header)
+  text(120,125,1,1,0xC7D6EA,header,"A:+1  B:+1  BOTH:RESET")
 end
 
 return {

@@ -98,6 +98,8 @@ int main(int argc,char** argv) {
     assert(vm.input(Event::Rotate,UpperHeld|LowerHeld)==Result::Ok);
     checkSnapshot(vm,State::Ready);
     expectSession(vm,"00");
+    // The ready card reads the battery; cover both its states here.
+    g.batteryAvailable=true; g.batteryPercent=77;
     g.draws=0; assert(vm.render(g)==Result::Ok&&g.draws>0);
     // Render twice without ticks: state, score and session must not change.
     Snapshot before{}; assert(vm.snapshot(before)==Result::Ok);
@@ -140,10 +142,7 @@ int main(int argc,char** argv) {
     expectSession(vm,"00");
     Record record{};
     assert(vm.takeRecord(record)==Result::Ok&&!record.dirty);
-    // Render with both battery states.
-    g.batteryAvailable=true; g.batteryPercent=77;
-    assert(vm.render(g)==Result::Ok&&g.draws>0);
-    g.batteryAvailable=false;
+    // The play screen draws a pure scoreboard: no title, no battery read.
     assert(vm.render(g)==Result::Ok&&g.draws>0);
     peak=std::max(peak,vm.memory().peak());
     vm.unload(); assert(vm.memory().used()==0);

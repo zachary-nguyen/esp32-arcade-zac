@@ -32,9 +32,12 @@ Cold boot highlights option 1 (TCG Tracker) at the top of page 1. Top cycles,
 bottom selects and starts; press reset to return to the menu. The tracker is
 landscape: top adds one point to the left player, bottom adds one point to
 the right player, each counter wraps 9 -> 0, and a short both-button tap
-resets both to zero. The battery gauge, 30-second Oscar screensaver and
-60-second inactivity sleep are retained. The normal screen uses the same
-16-bit framebuffer, with the previous 8-bit fallback if allocation fails.
+resets both to zero. While playing, the screen shows only the two counters
+and the hint bar — no title or battery (those live on the ready card). The
+battery gauge and the 60-second inactivity deep sleep are retained; the
+Oscar screensaver stage is removed, so the game runs uninterrupted until
+sleep. The normal screen uses the same 16-bit framebuffer, with the previous
+8-bit fallback if allocation fails.
 
 The firmware shows a recoverable game error instead of silently switching
 to the C++ game if a Lua module fails. Capture the serial diagnostic if this
@@ -111,7 +114,7 @@ error. The session is not intended as a public distribution service.
 - [ ] Verify physical flash/PSRAM and boot the lua-arcade build.
 - [ ] Play the built-in TCG tracker: per-player increments, 9 -> 0 wrap,
   both-button reset chord, ignored held chord, resume-from-ready behavior.
-- [ ] Check 30/60-second inactivity, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
+- [ ] Check 60-second inactivity deep sleep, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
 - [ ] Test Wi-Fi session on laptop and iPhone: captive popup and direct URL,
   file picker, success/error messages, disconnect, re-entry.
 - [ ] Upload Tap Target, play, reboot, verify game and best score persist.

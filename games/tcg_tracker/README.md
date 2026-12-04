@@ -7,7 +7,9 @@ overflowing back to 0 — one button per player.
 ## Objective
 
 Replace pen-and-paper life or point counting during a TCG match. The device
-shows both scores side by side as large seven-segment digits.
+shows both scores side by side as large seven-segment digits — while playing,
+the screen is just the two counters and a hint bar (no title, no battery;
+those stay on the ready card).
 
 ## Controls
 
