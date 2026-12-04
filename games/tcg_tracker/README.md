@@ -16,8 +16,8 @@ play the screen is nothing but the two large seven-segment counters.
 
 | Input | Effect |
 |---|---|
-| **Top button (A)** | +1 point to the **blue** counter (left, upright — yours); wraps 9 → 0 |
-| **Bottom button (B)** | +1 point to the **red** counter (right, rotated to face your opponent); wraps 9 → 0 |
+| **Top button (A)** | +1 point to the **red** counter (right, rotated to face your opponent); wraps 9 → 0 |
+| **Bottom button (B)** | +1 point to the **blue** counter (left, upright — yours); wraps 9 → 0 |
 | **Short both-button tap** | Resets both counters to 0 (new match) |
 | Hold both buttons | Nothing (the held chord is deliberately ignored) |
 

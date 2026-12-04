@@ -125,19 +125,21 @@ int main(int argc,char** argv) {
     assert(vm.initialize(makeContext())==Result::Ok);
     assert(vm.input(Event::Action,0)==Result::Ok);
     checkSnapshot(vm,State::Playing);
+    // Inverted mapping: top (Left) scores the red right counter, bottom
+    // (Right) scores the blue left counter; session is left..right digits.
     press(vm,Event::Left,UpperHeld,3);
-    expectSession(vm,"30");
+    expectSession(vm,"03");
     press(vm,Event::Right,LowerHeld,2);
-    expectSession(vm,"32");
-    press(vm,Event::Left,UpperHeld,7); // 3+7=10: left wraps back to 0.
-    expectSession(vm,"02");
-    press(vm,Event::Right,LowerHeld,8); // 2+8=10: right wraps back to 0.
+    expectSession(vm,"23");
+    press(vm,Event::Left,UpperHeld,7); // 3+7=10: right wraps back to 0.
+    expectSession(vm,"20");
+    press(vm,Event::Right,LowerHeld,8); // 2+8=10: left wraps back to 0.
     expectSession(vm,"00");
     press(vm,Event::Left,UpperHeld,2);
     press(vm,Event::Right,LowerHeld,3);
-    expectSession(vm,"23");
+    expectSession(vm,"32");
     press(vm,Event::SoftDrop,UpperHeld|LowerHeld,12); // Held chord: ignored.
-    expectSession(vm,"23");
+    expectSession(vm,"32");
     assert(vm.input(Event::Rotate,UpperHeld|LowerHeld)==Result::Ok);
     expectSession(vm,"00");
     Record record{};
@@ -157,7 +159,7 @@ int main(int argc,char** argv) {
     assert(vm.input(Event::Action,0)==Result::Ok);
     press(vm,Event::Left,UpperHeld,4);
     press(vm,Event::Right,LowerHeld,2);
-    expectSession(vm,"42");
+    expectSession(vm,"24");
     Session exported{};
     assert(vm.exportSession(exported)==Result::Ok&&exported.size==2);
     vm.unload(); assert(vm.memory().used()==0);
@@ -166,10 +168,10 @@ int main(int argc,char** argv) {
     assert(vm.load(again)==Result::Ok);
     assert(vm.initialize(makeContext(exported))==Result::Ok);
     checkSnapshot(vm,State::Ready);
-    expectSession(vm,"42");
+    expectSession(vm,"24");
     assert(vm.input(Event::Action,0)==Result::Ok);
     press(vm,Event::Right,LowerHeld,1);
-    expectSession(vm,"43");
+    expectSession(vm,"34");
     // An incompatible session (wrong length) must fail initialization
     // instead of loading garbage; a clean re-init recovers afterwards.
     Session junk{};
@@ -196,8 +198,8 @@ int main(int argc,char** argv) {
     assert(vm.input(Event::Action,0)==Result::Ok);
     uint8_t left=0,right=0;
     for(int t=0;t<3*60*60;++t) { // Three minutes of fixed-step ticks.
-      if(t%17==0) { assert(vm.input(Event::Left,UpperHeld)==Result::Ok); left=(left+1)%10; }
-      if(t%23==0) { assert(vm.input(Event::Right,LowerHeld)==Result::Ok); right=(right+1)%10; }
+      if(t%17==0) { assert(vm.input(Event::Left,UpperHeld)==Result::Ok); right=(right+1)%10; }
+      if(t%23==0) { assert(vm.input(Event::Right,LowerHeld)==Result::Ok); left=(left+1)%10; }
       if(t>0&&t%1519==0) { assert(vm.input(Event::Rotate,UpperHeld|LowerHeld)==Result::Ok); left=right=0; }
       assert(vm.tick()==Result::Ok);
       if(t%120==0) { g.draws=0; assert(vm.render(g)==Result::Ok&&g.draws>0); }

@@ -24,7 +24,7 @@ Board-specific behavior (deep sleep, battery sensing, orientation) is configured
 ## How to use
 
 - **Cold boot or reset** opens the game menu: press **top** to cycle options, **bottom** to start the highlighted one. Deep-sleep wake skips the menu and restores the last game's READY screen.
-- **TCG point tracker**: two independent counters, 0-9 each, wrapping back to 0 — **top** adds a point to the **blue** counter (left, upright, yours), **bottom** adds a point to the **red** counter (right, drawn rotated 180° so the opponent across the table reads it upright), and a short **both-button tap** resets both scores to zero (new match). Holding both does nothing. In play the screen is just the two digits — no title, battery, labels or hints. Counter values persist for the power session; after a reboot or deep sleep they restart at 0-0.
+- **TCG point tracker**: two independent counters, 0-9 each, wrapping back to 0 — **top** adds a point to the **red** counter (right, drawn rotated 180° so the opponent across the table reads it upright), **bottom** adds a point to the **blue** counter (left, upright, yours), and a short **both-button tap** resets both scores to zero (new match). Holding both does nothing. In play the screen is just the two digits — no title, battery, labels or hints. Counter values persist for the power session; after a reboot or deep sleep they restart at 0-0.
 - **Inactivity**: 60 seconds without a button press turns the display off and the board enters deep sleep — there is no screensaver stage, the game simply runs until then. Press **top (GPIO0)** to wake.
 - **Battery gauge** is an approximation from battery voltage (GPIO34, divider on GPIO14, refreshed ~every 10 s); it shows `--` when no valid reading is available.
 

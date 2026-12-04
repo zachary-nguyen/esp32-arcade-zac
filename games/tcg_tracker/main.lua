@@ -1,6 +1,8 @@
 -- TCG point tracker: two independent 0-9 counters, one per button.
--- Top button (Left) scores the left player, bottom button (Right) the right
--- player; each press adds one point and wraps 9 -> 0. A short both-button tap
+-- Top button (Left) scores the red counter on the right, drawn rotated for
+-- the player across the table; bottom button (Right) scores the blue
+-- counter on the left, upright for the device owner. Each press adds one
+-- point and wraps 9 -> 0. A short both-button tap
 -- (Rotate chord) resets both counters to zero; holding both (SoftDrop) does
 -- nothing. The host's reset-to-menu, idle screensaver and deep sleep are
 -- unchanged and cannot be triggered from here.
@@ -35,8 +37,10 @@ local function input(event,_)
     if event==1 or event==2 or event==3 then state=PLAYING end
     return
   end
-  if event==2 then left=(left+1)%10; pulseLeft=8
-  elseif event==3 then right=(right+1)%10; pulseRight=8
+  -- Inverted mapping: top (event 2) scores the red across counter,
+  -- bottom (event 3) scores the blue owner counter.
+  if event==2 then right=(right+1)%10; pulseRight=8
+  elseif event==3 then left=(left+1)%10; pulseLeft=8
   elseif event==4 then left,right=0,0; pulseLeft,pulseRight=8,8
   end -- event 5 (held chord) and repeated events are deliberately ignored.
 end
@@ -98,8 +102,8 @@ local function render()
     battery()
     fill(68,26,104,84,0x17243B); rect(68,26,104,84,0x57CFF7)
     text(120,34,2,1,0xFFE085,0x17243B,"TCG TRACKER")
-    text(120,58,1,1,white,0x17243B,"A: BLUE +1")
-    text(120,71,1,1,white,0x17243B,"B: RED +1")
+    text(120,58,1,1,white,0x17243B,"A: RED +1")
+    text(120,71,1,1,white,0x17243B,"B: BLUE +1")
     text(120,84,1,1,white,0x17243B,"BOTH TAP: RESET 0")
     text(120,97,1,1,0x8AE4C6,0x17243B,"TAP A/B: START")
     return
