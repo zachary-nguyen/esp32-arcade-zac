@@ -8,6 +8,7 @@
 local READY,PLAYING,RESULT=0,1,2
 local TITLES={"HIGH CARD","COIN CLASH","HOT POTATO","TEXAS HOLD'EM"}
 local world,worldCode,phase,frames,best,winner,rng
+local decided,bannerAt
 local bCard,rCard,shown,face,px,pdx,fuse,holder,deal,reveal,bScore,rScore
 
 local function random()
@@ -56,20 +57,35 @@ local function eval5(cards)
   if straight or wheel then
     t1=wheel and 5 or r[1]; t2,t3,t4,t5=0,0,0,0
     cat=flush and 8 or 4
-  elseif nc[1]==4 then
-    cat=7; t1,t2=nv[1],nv[2]; t3,t4,t5=0,0,0
-  elseif n==2 and nc[1]==3 then
-    cat=6; t1,t2=nv[1],nv[2]; t3,t4,t5=0,0,0
-  elseif flush then
-    cat=5; t1,t2,t3,t4,t5=r[1],r[2],r[3],r[4],r[5]
-  elseif nc[1]==3 then
-    cat=3; t1=nv[1]; t2,t3=nv[2],nv[3]; t4,t5=0,0
-  elseif n==3 and nc[1]==2 and nc[2]==2 then
-    cat=2; t1,t2=nv[1],nv[2]; t3=nv[3]; t4,t5=0,0
-  elseif nc[1]==2 then
-    cat=1; t1=nv[1]; t2,t3,t4=nv[2],nv[3],nv[4]; t5=0
   else
-    cat=0; t1,t2,t3,t4,t5=r[1],r[2],r[3],r[4],r[5]
+    -- Runs are in descending RANK order, but counts can appear in any
+    -- order (KK 333 runs 2,3; KK 5 33 runs 2,1,2). Classify by count,
+    -- then take tiebreaks from run ranks; kickers stay rank-ordered.
+    local quad,trip,p1,p2,k1,k2,k3
+    for i=1,n do
+      local c=nc[i]
+      if c==4 then quad=nv[i]
+      elseif c==3 then trip=nv[i]
+      elseif c==2 then if p1 then p2=nv[i] else p1=nv[i] end
+      elseif not k1 then k1=nv[i]
+      elseif not k2 then k2=nv[i]
+      else k3=nv[i] end
+    end
+    if quad then
+      cat=7; t1,t2=quad,k1; t3,t4,t5=0,0,0
+    elseif trip and p1 then
+      cat=6; t1,t2=trip,p1; t3,t4,t5=0,0,0
+    elseif flush then
+      cat=5; t1,t2,t3,t4,t5=r[1],r[2],r[3],r[4],r[5]
+    elseif trip then
+      cat=3; t1=trip; t2,t3=k1,k2; t4,t5=0,0
+    elseif p2 then
+      cat=2; t1,t2,t3=p1,p2,k1; t4,t5=0,0
+    elseif p1 then
+      cat=1; t1=p1; t2,t3,t4=k1,k2,k3; t5=0
+    else
+      cat=0; t1,t2,t3,t4,t5=r[1],r[2],r[3],r[4],r[5]
+    end
   end
   return (cat<<20)|(t1<<16)|(t2<<12)|(t3<<8)|(t4<<4)|t5
 end
@@ -132,11 +148,8 @@ local function suit(index,x,y,s,color,flip)
     end
   end
 end
-local function rankLabel(r)
-  if r==14 then return "A" elseif r==13 then return "K" elseif r==12 then return "Q"
-  elseif r==11 then return "J" elseif r==10 then return "10" end
-  return ""..r
-end
+local RANKS={"","","2","3","4","5","6","7","8","9","10","J","Q","K","A"}
+local function rankLabel(r) return RANKS[r] end
 -- A playing card face; flip=true rotates the whole card 180 degrees so the
 -- red player reads it upright from across the table.
 local function card(x,y,code,flip,small)
@@ -152,7 +165,7 @@ local function card(x,y,code,flip,small)
     for i=1,#label do
       local ch=string.sub(label,#label-i+1,#label-i+1)
       local gx=rx+(i-1)*(rw+rs)
-      glyph(ch,x+w-(gx-x)-rw,y+h-ry-7*rs,rs,ink,true)
+      glyph(ch,x+w-(gx-x)-rw,y+h-(ry-y)-7*rs,rs,ink,true)
     end
   else
     for i=1,#label do
@@ -161,7 +174,7 @@ local function card(x,y,code,flip,small)
   end
   local ss=small and 2 or 4; local sw=5*ss
   local sx=x+(w-sw)//2; local sy=y+h-sw-(small and 3 or 5)
-  if flip then suit(su,x+w-(sx-x)-sw,y+h-sy-sw,ss,ink,true)
+  if flip then suit(su,x+w-(sx-x)-sw,y+h-(sy-y)-sw,ss,ink,true)
   else suit(su,sx,sy,ss,ink,false) end
 end
 local function back(x,y,small)
@@ -173,25 +186,21 @@ local function back(x,y,small)
 end
 
 -- Winner banner: the winner's half lights in their color with a big WIN
--- glyph readable from their own seat; a rematch hint sits at the bottom.
+-- glyph centered in that half and readable from the winner's seat; a
+-- rematch hint sits at the bottom. Callers hold the final game moment
+-- for a linger window before this appears, so players can process it.
 local function banner()
   local left=winner==1
   fill(0,0,120,135,left and 0x0E2438 or 0x101525)
   fill(120,0,120,135,left and 0x101525 or 0x2A1414)
   if left then
-    glyph("W",26,40,5,0xEAF6FF,false)
-    glyph("I",56,40,5,0xEAF6FF,false)
-    glyph("N",86,40,5,0xEAF6FF,false)
+    glyph("W",17,40,5,0xEAF6FF,false)
+    glyph("I",47,40,5,0xEAF6FF,false)
+    glyph("N",77,40,5,0xEAF6FF,false)
   else
-    glyph("N",129,40,5,0xFFE3E3,true)
-    glyph("I",159,40,5,0xFFE3E3,true)
-    glyph("W",189,40,5,0xFFE3E3,true)
-  end
-  if worldCode==3 then
-    -- The potato's remains mark the losing side.
-    local bx=holder==1 and 60 or 180
-    fill(bx-14,30,28,2,0xFF8658); fill(bx-14,90,28,2,0xFF8658)
-    fill(bx-2,42,4,38,0xFF8658)
+    glyph("N",138,40,5,0xFFE3E3,true)
+    glyph("I",168,40,5,0xFFE3E3,true)
+    glyph("W",198,40,5,0xFFE3E3,true)
   end
   text(120,127,1,1,0xC7D6EA,0x101525,"WINNER GOES FIRST  -  TAP: REMATCH")
 end
@@ -237,7 +246,8 @@ local function renderCoin()
 end
 local function renderPotato()
   fill(0,75,240,1,0x25334A)
-  if phase==PLAYING then
+  if phase~=PLAYING then return end
+  if frames<fuse then
     fill(px-8,60,16,14,0xC9A84C)
     fill(px-4,64,4,4,0x8A6A2C); fill(px+1,68,3,3,0x8A6A2C)
     -- Deterministic sparks from the frame count: render never rolls RNG.
@@ -246,6 +256,11 @@ local function renderPotato()
       local sy=48+((frames*13+i*7)%12)
       fill(sx,sy,2,2,(frames+i)%2==0 and 0xFFD45B or 0xFF8658)
     end
+  else
+    -- The blast mark stays on the losing side during the linger window.
+    local bx=holder==1 and 60 or 180
+    fill(bx-14,30,28,2,0xFF8658); fill(bx-14,90,28,2,0xFF8658)
+    fill(bx-2,42,4,38,0xFF8658)
   end
 end
 local function renderHoldem()
@@ -279,7 +294,7 @@ end
 
 local function startDuel()
   phase,frames=PLAYING,0
-  winner=0
+  winner,decided,bannerAt=0,false,0
   if worldCode==1 then
     local d=newDeal(2); bCard,rCard=d[1],d[2]; shown=false
   elseif worldCode==2 then
@@ -300,7 +315,7 @@ local function init(worldId,variant,seed,savedBest,session)
   assert(variant==0 and worldCode>0 and (#session==0 or #session==2 or #session==10))
   best=savedBest
   rng=seed~=0 and seed or 0xA4B3C2D1
-  phase,winner=READY,0
+  phase,winner,decided,bannerAt=READY,0,false,0
 end
 local function input(event,_)
   if event==4 or event==5 then return end -- chords never matter here
@@ -311,36 +326,41 @@ local function tick(_)
   frames=frames+1
   if worldCode==1 then
     if frames==25 then shown=true end
-    if frames>=60 then
+    if frames>=60 and not decided then
       local br,rr=bCard//4,rCard//4
-      if br>rr then winner=1; phase=RESULT
-      elseif rr>br then winner=2; phase=RESULT
+      if br>rr then winner,decided,bannerAt=1,true,150 -- linger 1.5 s
+      elseif rr>br then winner,decided,bannerAt=2,true,150
       elseif frames>=100 then startDuel() end -- tie: redeal
     end
   elseif worldCode==2 then
-    if frames>=150 then winner=(face==0) and 1 or 2; phase=RESULT end
+    -- Spin 2 s, then the landed coin sits readable for 1.5 s.
+    if frames>=120 and not decided then
+      winner,decided,bannerAt=(face==0) and 1 or 2,true,210
+    end
   elseif worldCode==3 then
     if frames<fuse then
       if frames>fuse-40 then pdx=(holder==1) and -2 or 2 end
       px=px+pdx
       if px<12 then px=12; pdx=2+random()%3 end
       if px>228 then px=228; pdx=-(2+random()%3) end
-    else
-      winner=(holder==1) and 2 or 1; phase=RESULT
+    elseif not decided then
+      -- Blast mark lingers 1.5 s before the banner explains it.
+      winner,decided,bannerAt=(holder==1) and 2 or 1,true,fuse+90
     end
   else
     if frames==100 then reveal=3 elseif frames==160 then reveal=4
     elseif frames==220 then reveal=5 end
-    if frames==280 then
+    if frames==280 and not decided then
       local board={deal[5],deal[6],deal[7],deal[8],deal[9]}
       local blue={deal[1],deal[2],board[1],board[2],board[3],board[4],board[5]}
       local red={deal[3],deal[4],board[1],board[2],board[3],board[4],board[5]}
       bScore,rScore=best7(blue),best7(red)
-      if bScore>rScore then winner=1; phase=RESULT
-      elseif rScore>bScore then winner=2; phase=RESULT
-      elseif frames>=340 then startDuel() end -- chopped pot: redeal
+      if bScore>rScore then winner,decided,bannerAt=1,true,400 -- linger 2 s
+      elseif rScore>bScore then winner,decided,bannerAt=2,true,400 end
     end
+    if not decided and frames>=340 then startDuel() end -- chopped pot: redeal
   end
+  if decided and frames>=bannerAt then phase=RESULT end
 end
 local function pack(v) return string.char(v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255) end
 return {

@@ -63,6 +63,14 @@ Version 1.
   Hold'em winner/score consistency (the winner's packed score must strictly
   exceed the loser's, including flush-over-straight and wheel straights),
   and a 120-seed fairness sweep per world with balanced win counts.
-- Rendering was checked against the host graphics stub (draw-call counts
-  and bounds), not a photograph of the physical LCD; on-device appearance,
-  timing feel and the 5-minute idle window remain unverified on hardware.
+- The shipped source has also been executed on the host against a real Lua
+  5.4 interpreter (lupa) with a mock `arcade` API: 25 seeds x 8 rematches
+  per world with the same winner/score consistency assertions, plus a
+  draw-call containment audit proving every rank and suit glyph stays
+  inside its card rectangle in both orientations. Two evaluator crashes
+  (two-pair with an interleaved singleton; full house with the pair above
+  the trips) and a flipped-card mirroring bug were found and fixed this
+  way before the first hardware flash of the fix.
+- On-device appearance and timing feel (including the linger pacing) were
+  tuned against the physical screen; the five-minute idle window remains
+  unverified on hardware.
