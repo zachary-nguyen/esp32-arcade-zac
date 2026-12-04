@@ -37,7 +37,7 @@ wraps 9 -> 0, and a short both-button tap resets both to zero. While
 playing, the
 screen shows only the two digits — no title, battery, labels or hint bar
 (those live on the ready card). The
-battery gauge and the 60-second inactivity deep sleep are retained; the
+battery gauge and the five-minute inactivity deep sleep are retained; the
 Oscar screensaver stage is removed, so the game runs uninterrupted until
 sleep. The normal screen uses the same 16-bit framebuffer, with the previous
 8-bit fallback if allocation fails.
@@ -117,7 +117,7 @@ error. The session is not intended as a public distribution service.
 - [ ] Verify physical flash/PSRAM and boot the lua-arcade build.
 - [ ] Play the built-in TCG tracker: per-player increments, 9 -> 0 wrap,
   both-button reset chord, ignored held chord, resume-from-ready behavior.
-- [ ] Check 60-second inactivity deep sleep, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
+- [ ] Check the five-minute inactivity deep sleep, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
 - [ ] Test Wi-Fi session on laptop and iPhone: captive popup and direct URL,
   file picker, success/error messages, disconnect, re-entry.
 - [ ] Upload Tap Target, play, reboot, verify game and best score persist.
