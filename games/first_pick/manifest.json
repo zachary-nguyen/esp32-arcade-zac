@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "first_pick",
+  "version": 1,
+  "api_version": 1,
+  "runtime": "lua",
+  "entry": "main.lua",
+  "worlds": [
+    {
+      "id": "high_card",
+      "title": "High Card",
+      "variant": 0,
+      "orientation": "landscape",
+      "controls": "tetris",
+      "menu_accent": "#F9D477",
+      "menu_icon": "die",
+      "menu_title": "High Card"
+    },
+    {
+      "id": "coin_clash",
+      "title": "Coin Clash",
+      "variant": 0,
+      "orientation": "landscape",
+      "controls": "tetris",
+      "menu_accent": "#B7CDE4",
+      "menu_icon": "die",
+      "menu_title": "Coin Clash"
+    },
+    {
+      "id": "hot_potato",
+      "title": "Hot Potato",
+      "variant": 0,
+      "orientation": "landscape",
+      "controls": "tetris",
+      "menu_accent": "#FF8658",
+      "menu_icon": "die",
+      "menu_title": "Hot Potato"
+    },
+    {
+      "id": "holdem",
+      "title": "Texas Hold'em",
+      "variant": 0,
+      "orientation": "landscape",
+      "controls": "tetris",
+      "menu_accent": "#53E3DB",
+      "menu_icon": "die",
+      "menu_title": "Texas Hold'em"
+    }
+  ]
+}

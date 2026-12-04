@@ -156,6 +156,11 @@ void menuGameIcon(TFT_eSprite& sprite, uint8_t icon,int x,int y,uint16_t color){
    sprite.drawRect(x+2,y+3,5,10,color);
    sprite.drawRect(x+9,y+3,5,10,col(0xFF5A5A));
    sprite.fillRect(x+7,y+7,2,2,col(0x8EA5C2));break;
+  case 7: // First-pick duels: a die.
+   sprite.drawRect(x+2,y+2,12,12,color);
+   sprite.fillRect(x+5,y+5,2,2,color);
+   sprite.fillRect(x+8,y+8,2,2,color);
+   sprite.fillRect(x+11,y+11,2,2,color);break;
   default:
    sprite.drawRect(x+1,y+2,14,12,color); sprite.fillRect(x+4,y+7,8,2,color); sprite.fillRect(x+7,y+4,2,8,color); break;
  }

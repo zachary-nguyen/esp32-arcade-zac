@@ -37,6 +37,12 @@ python3 "$root/tools/embed_games.py" "$root" "$tmp/ArcadeBuiltinSources.h"
   "$root/src/runtime/LuaGameRuntime.cpp" "$root/test/native/tcg_tracker_tests.cpp" "$tmp"/*.o -lm -o "$tmp/tcg_tracker"
 "$tmp/tcg_tracker" "$root/games/tcg_tracker/main.lua"
 
+# First-pick duels: every world's lifecycle, chord immunity, session export
+# round-trip, Hold'em winner/score consistency and a 120-seed fairness sweep.
+"${CXX:-g++}" -std=c++17 -O2 -Wall -Wextra -Werror -I"$lua" -I"$root/include" \
+  "$root/src/runtime/LuaGameRuntime.cpp" "$root/test/native/first_pick_tests.cpp" "$tmp"/*.o -lm -o "$tmp/first_pick"
+"$tmp/first_pick" "$root/games/first_pick/main.lua"
+
 # Generate package fixtures with the actual developer tool.
 python3 "$root/tools/pack_game.py" "$root/examples/tap_target/manifest.json" "$tmp/v1.arcade"
 python3 - "$root" "$tmp" <<'PY'

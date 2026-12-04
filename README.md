@@ -2,7 +2,7 @@
 
 A pocket arcade for the **original ESP32 T-Display** (ESP32-D0WD / CH9102 board, 1.14-inch ST7789 screen, two physical buttons). This repository contains both halves of the project:
 
-- **Firmware** — the default `lua-arcade` build ships one built-in Lua package: the TCG point tracker, a two-player 0-9 counter utility (top button scores your opponent's red counter, bottom scores your blue counter, short both-tap resets), plus a local Wi-Fi game library for installing more. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
+- **Firmware** — the default `lua-arcade` build ships two built-in Lua packages: the TCG point tracker (two 0-9 counters; top scores your opponent's red counter, bottom scores your blue counter, short both-tap resets) and **First Pick duels** — four fair 50/50 "who goes first" rituals (High Card, Coin Clash, Hot Potato, Texas Hold'em) — plus a local Wi-Fi game library for installing more. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
 - **A matching 3D-printable case** (`case/`) with a slim USB-only base and a 602040 LiPo battery base sharing one top cover and three buttons.
 
 ## Setup
@@ -25,6 +25,7 @@ Board-specific behavior (deep sleep, battery sensing, orientation) is configured
 
 - **Cold boot or reset** opens the game menu: press **top** to cycle options, **bottom** to start the highlighted one. Deep-sleep wake skips the menu and restores the last game's READY screen.
 - **TCG point tracker**: two independent counters, 0-9 each, wrapping back to 0 — **top** adds a point to the **red** counter (right, drawn rotated 180° so the opponent across the table reads it upright), **bottom** adds a point to the **blue** counter (left, upright, yours), and a short **both-button tap** resets both scores to zero (new match). Holding both does nothing. In play the screen is just the two digits — no title, battery, labels or hints. Counter values persist for the power session; after a reboot or deep sleep they restart at 0-0.
+- **First Pick duels** (High Card, Coin Clash, Hot Potato, Texas Hold'em): any button runs the duel, the device rolls, and the winner's half lights up with a big readable WIN — exactly dice-roll odds, ties redeal automatically. Use them to decide who goes first.
 - **Inactivity**: five minutes without a button press turns the display off and the board enters deep sleep — there is no screensaver stage, the game simply runs until then. Press **top (GPIO0)** to wake.
 - **Battery gauge** is an approximation from battery voltage (GPIO34, divider on GPIO14, refreshed ~every 10 s); it shows `--` when no valid reading is available.
 
