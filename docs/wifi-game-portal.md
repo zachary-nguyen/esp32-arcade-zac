@@ -1,7 +1,7 @@
 # Blocky Arcade Lua — install and test on the original LilyGo T-Display
 
-The default Lua firmware ships eleven packages and thirteen worlds: all eight original worlds plus Brick Blaster,
-Beat Rush, Dragon Rider, Penguin Post and Power & Flow. Audio and Bluetooth are intentionally absent. Wi-Fi is only
+The default Lua firmware ships one built-in package: the TCG point tracker, a two-player
+0-9 counter utility. Audio and Bluetooth are intentionally absent. Wi-Fi is only
 used during local installation, then shut down. The old C++ build remains a
 separate recovery/reference target, not a hidden fallback for Lua games.
 
@@ -26,16 +26,15 @@ partitions.bin and a ready-to-upload tap_target.arcade package. Prefer the
 PlatformIO upload command, which handles all flash offsets correctly.
 The lilygo-t-display target is the original silent C++ reference build.
 
-## 2. Test the built-in games
+## 2. Test the built-in tracker
 
-Cold boot highlights option 1 (Bird Meadow) at the top of page 1. Top cycles,
-bottom selects and starts; press reset to return to the menu. All eight original
-worlds remain in their original order. Bird/Dino/Tower are landscape;
-Tetris/Shooter/Racer/Brick Blaster, Beat Rush, Dragon Rider, Penguin Post and Power & Flow are portrait. Brick Blaster uses top/bottom
-steering and automatic ball serve. The existing game controls, high-score
-keys, battery gauge, 30-second Oscar screensaver and 60-second inactivity
-sleep are retained. The normal screen uses the same 16-bit framebuffer,
-with the previous 8-bit fallback if allocation fails.
+Cold boot highlights option 1 (TCG Tracker) at the top of page 1. Top cycles,
+bottom selects and starts; press reset to return to the menu. The tracker is
+landscape: top adds one point to the left player, bottom adds one point to
+the right player, each counter wraps 9 -> 0, and a short both-button tap
+resets both to zero. The battery gauge, 30-second Oscar screensaver and
+60-second inactivity sleep are retained. The normal screen uses the same
+16-bit framebuffer, with the previous 8-bit fallback if allocation fails.
 
 The firmware shows a recoverable game error instead of silently switching
 to the C++ game if a Lua module fails. Capture the serial diagnostic if this
@@ -90,9 +89,9 @@ corruption; it is not a signature.
 To update a game, increase its manifest version, repack and upload. A previous
 verified generation is retained for rollback. Rollback restores that
 generation; **Delete** in Uploaded games deletes the package (both versions)
-but leaves its NVS scores. The eleven built-in packages cannot be overwritten
+but leaves its NVS scores. The built-in package (tcg_tracker) cannot be overwritten
 or deleted. On firmware upgrade, a verified old upload with a built-in ID
-is removed; Promoted games keep their original package/world score identities.
+is removed; the tracker keeps its package/world score identity.
 Duplicate uploaded IDs reconcile to the highest verified version (tie:
 lower slot). One previous version within a slot remains for rollback,
 not as a second playable game. Different IDs are independent games, even
@@ -110,15 +109,15 @@ error. The session is not intended as a public distribution service.
 ## 5. Physical acceptance checklist
 
 - [ ] Verify physical flash/PSRAM and boot the lua-arcade build.
-- [ ] Play all thirteen built-in worlds; compare controls, HUD, collisions, difficulty,
-  animations and orientation to the C++ baseline. Test record preservation.
-- [ ] Check 30/60-second inactivity, wake-to-READY, Tetris two-button soft drop, and reset-to-menu behavior.
+- [ ] Play the built-in TCG tracker: per-player increments, 9 -> 0 wrap,
+  both-button reset chord, ignored held chord, resume-from-ready behavior.
+- [ ] Check 30/60-second inactivity, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
 - [ ] Test Wi-Fi session on laptop and iPhone: captive popup and direct URL,
   file picker, success/error messages, disconnect, re-entry.
 - [ ] Upload Tap Target, play, reboot, verify game and best score persist.
 - [ ] Upload a newer version, roll back, delete, then reinstall; verify scores.
-- [ ] Upgrade with Brick Blaster already uploaded: one menu entry, old upload
-  reclaimed, same best score. Attempt to upload/delete its built-in ID.
+- [ ] Upgrade with a previously uploaded tcg_tracker package: one menu
+  entry, old upload reclaimed. Attempt to upload/delete its built-in ID.
 - [ ] Test a truncated/corrupt file, interrupted upload, duplicate version,
   invalid script and low-storage condition; existing games should remain.
 - [ ] Verify physical power interruption during upload/commit/remove and

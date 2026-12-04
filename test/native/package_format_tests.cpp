@@ -30,8 +30,10 @@ int main() {
   w[p::WorldBytes]=1; assert(!valid()); w[p::WorldBytes]=0;
   header[18]=2; std::memcpy(w+p::WorldBytes,w,p::WorldBytes); assert(!valid());
   w[p::WorldBytes]='s'; assert(valid()&&m.count==2);
-  std::memset(header+19,0,14); std::memcpy(header+19,"tower_stack",11); assert(!valid());
-  std::memset(header+19,0,14); std::memcpy(header+19,"brick_blaster",13); assert(!valid());
+  std::memset(header+19,0,14); std::memcpy(header+19,"tcg_tracker",11); assert(!valid());
+  // Former built-ins are freed IDs now: an upload may claim brick_blaster.
+  std::memset(header+19,0,14); std::memcpy(header+19,"brick_blaster",13); assert(valid()&&!p::reserved(m.id));
+  std::memset(header+19,0,14); std::memcpy(header+19,"tcg_tracker",11);
   assert(p::decode(header,sizeof(header),sizeof(header)+10,m,true)&&p::reserved(m.id));
   std::cout<<"PASS package envelope: bounds, IDs, reserved names, variants, duplicate worlds, exact sizes\n";
 }

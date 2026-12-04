@@ -19,7 +19,7 @@ Read the current source files listed in SKILL.md first. This reference describes
 ```
 
 - Package ID 1–13 characters; world ID 1–15; lowercase ASCII letters, digits, underscores and hyphens. One to four unique world IDs; title 1–24 printable ASCII characters. Version 1–4294967295, variant 0–255. Do not specify legacy_score_key.
-- Reserved IDs: blocky_bird, dino_dash, tower_stack, tetris, space_shooter, traffic-racer, traffic_racer, brick_blaster. Check the current packer and installed list for conflicts.
+- Reserved IDs are exactly the built-in package IDs. Check the current packer (`tools/pack_game.py` `RESERVED`) and installed list for conflicts; as of the TCG-tracker-only catalog it is `tcg_tracker`.
 - One nonempty UTF-8 text source, maximum 32768 bytes. No bytecode, ZIP, external assets or dependencies. Package envelope is 241 bytes plus source; SHA-256 covers every byte except the digest field. Digest is not a signature. Device capacity: 16 additional packages, subject to free storage.
 
 ## Host input and Lua lifecycle

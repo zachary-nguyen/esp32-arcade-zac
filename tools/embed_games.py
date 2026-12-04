@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 # Stable menu / seed / icon order. The remaining metadata lives in manifests.
-PACKAGES = ("blocky_bird", "dino_dash", "tower_stack", "tetris", "space_shooter", "traffic-racer", "brick_blaster", "beat_rush", "dragon_rider", "penguin_post", "power_flow")
+PACKAGES = ("tcg_tracker",)
 ORIENTATION = {"landscape": "Landscape", "portrait": "Portrait"}
 CONTROLS = {"action_only": "ActionOnly", "tetris": "Tetris", "shooter": "Shooter", "racing": "Racing", "rhythm": "Rhythm"}
 

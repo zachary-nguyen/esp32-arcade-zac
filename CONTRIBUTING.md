@@ -8,7 +8,7 @@ Thanks for your interest! This repo covers both the ESP32 T-Display firmware and
 2. Build the default Lua firmware or the native C++ reference build:
 
 ```sh
-pio run -e lua-arcade          # default: 11 games, 13 worlds, Wi-Fi game portal
+pio run -e lua-arcade          # default: the TCG point tracker, Wi-Fi game portal
 pio run -e lilygo-t-display    # native C++ reference/recovery build
 ```
 

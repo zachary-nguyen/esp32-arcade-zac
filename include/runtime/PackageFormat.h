@@ -45,7 +45,7 @@ inline bool field(const uint8_t* bytes,size_t width,char* out,bool title=false) 
   return true;
 }
 inline bool reserved(const char* id) {
-  static constexpr const char* ids[]={"blocky_bird","dino_dash","tower_stack","tetris","space_shooter","traffic-racer","traffic_racer","brick_blaster", "beat_rush", "dragon_rider", "penguin_post", "power_flow"};
+  static constexpr const char* ids[]={"tcg_tracker"};
   for(const char* value:ids) if(std::strcmp(id,value)==0) return true;
   return false;
 }
