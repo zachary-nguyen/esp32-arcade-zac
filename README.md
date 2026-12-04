@@ -2,7 +2,7 @@
 
 A pocket arcade for the **original ESP32 T-Display** (ESP32-D0WD / CH9102 board, 1.14-inch ST7789 screen, two physical buttons). This repository contains both halves of the project:
 
-- **Firmware** — the default `lua-arcade` build ships one built-in Lua package: the TCG point tracker, a two-player 0-9 counter utility (top button scores the left player, bottom the right, short both-tap resets), plus a local Wi-Fi game library for installing more. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
+- **Firmware** — the default `lua-arcade` build ships one built-in Lua package: the TCG point tracker, a two-player 0-9 counter utility (top button scores your opponent's red counter, bottom scores your blue counter, short both-tap resets), plus a local Wi-Fi game library for installing more. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
 - **A matching 3D-printable case** (`case/`) with a slim USB-only base and a 602040 LiPo battery base sharing one top cover and three buttons.
 
 ## Setup

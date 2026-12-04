@@ -13,13 +13,6 @@ local function reset()
   left,right,state,pulseLeft,pulseRight=0,0,READY,0,0
 end
 
--- Seven-segment digit shapes: {A,B,C,D,E,F,G} lit flags for 0..9.
-local SEGMENTS={
-  {1,1,1,1,1,1,0},{0,1,1,0,0,0,0},{1,1,0,1,1,0,1},{1,1,1,1,0,0,1},
-  {0,1,1,0,0,1,1},{1,0,1,1,0,1,1},{1,0,1,1,1,1,1},{1,1,1,0,0,0,0},
-  {1,1,1,1,1,1,1},{1,1,1,1,0,1,1}
-}
-
 local function init(_world,variant,_seed,savedBest,session)
   assert(variant==0 and (#session==0 or #session==2))
   reset(); best=savedBest
@@ -56,25 +49,30 @@ local function fill(x,y,w,h,c) arcade.fill_rect(x,y,w,h,rgb(c)) end
 local function rect(x,y,w,h,c) arcade.draw_rect(x,y,w,h,rgb(c)) end
 local function text(x,y,font,align,fg,bg,s) arcade.text(x,y,font,align,rgb(fg),rgb(bg),s) end
 
--- Draw one digit into a 56x104 cell using 10px strokes. The geometry is
--- 180-degree self-symmetric, so flip=true mirrors every segment about the
--- cell center and the player across the table reads the digit upright.
--- Unlit segments stay faintly visible for a stable scoreboard look.
+-- Scoreboard dot-matrix digits: each numeral is a 5x7 grid of 13px square
+-- blocks with 2px gaps. Unlit blocks stay faintly visible, LED-matrix style.
+-- Rows are 5-bit masks with the leftmost column in the high bit.
+local GLYPHS={
+  {14,17,17,17,17,17,14},{4,12,4,4,4,4,14},{14,17,1,6,8,16,31},
+  {31,2,4,2,1,17,14},{2,6,10,18,31,2,2},{31,16,30,1,1,17,14},
+  {6,8,16,30,17,17,14},{31,17,1,2,4,4,4},{14,17,17,14,17,17,14},
+  {14,17,17,15,1,2,12}
+}
+local function reverse5(m)
+  return ((m&1)<<4)|((m&2)<<2)|(m&4)|((m&8)>>2)|((m&16)>>4)
+end
+-- flip=true mirrors the glyph (reversed rows and reversed columns) so the
+-- player across the table reads the digit upright.
 local function digit(value,x0,y0,base,flip)
-  local segs=SEGMENTS[value+1]
-  local geometry={
-    {x0+3,y0,50,10},{x0+46,y0+4,10,42},{x0+46,y0+58,10,42},{x0+3,y0+94,50,10},
-    {x0,y0+58,10,42},{x0,y0+4,10,42},{x0+3,y0+47,50,10}
-  }
-  if flip then
-    for i=1,7 do
-      local g=geometry[i]
-      g[1],g[2]=2*x0+56-g[1]-g[3],2*y0+104-g[2]-g[4]
+  local glyph=GLYPHS[value+1]
+  for row=0,6 do
+    local m=glyph[flip and 7-row or row+1]
+    if flip then m=reverse5(m) end
+    local by=y0+row*15
+    for col=0,4 do
+      if (m>>(4-col))&1==1 then fill(x0+col*15,by,13,13,base)
+      else fill(x0+col*15,by,13,13,0x1B2A44) end
     end
-  end
-  for i=1,7 do fill(geometry[i][1],geometry[i][2],geometry[i][3],geometry[i][4],0x1B2A44) end
-  for i=1,7 do
-    if segs[i]==1 then fill(geometry[i][1],geometry[i][2],geometry[i][3],geometry[i][4],base) end
   end
 end
 
@@ -110,8 +108,8 @@ local function render()
   end
   -- Scoreboard only: no title, no battery, no labels, no hint bar.
   fill(119,0,2,135,0x25334A)
-  digit(left,32,15,leftColor,false)
-  digit(right,152,15,rightColor,true)
+  digit(left,23,16,leftColor,false)
+  digit(right,144,16,rightColor,true)
 end
 
 return {

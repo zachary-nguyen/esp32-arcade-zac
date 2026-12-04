@@ -10,7 +10,8 @@ Replace pen-and-paper life or point counting during a TCG match. The two
 players sit facing each other: the **blue** counter on the left is upright
 for the device's owner, and the **red** counter on the right is drawn
 rotated 180° so the player across the table reads it right-side-up. During
-play the screen is nothing but the two large seven-segment counters.
+play the screen is nothing but the two large dot-matrix counters
+(LED-scoreboard style).
 
 ## Controls
 
