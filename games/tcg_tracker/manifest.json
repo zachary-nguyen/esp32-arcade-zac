@@ -13,6 +13,7 @@
       "orientation": "landscape",
       "controls": "tetris",
       "menu_accent": "#57CFF7",
+      "menu_icon": "tracker",
       "menu_title": "TCG Tracker"
     }
   ]
