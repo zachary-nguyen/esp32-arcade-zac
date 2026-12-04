@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "id": "tower_stack",
+  "id": "tcg_tracker",
   "version": 1,
   "api_version": 1,
   "runtime": "lua",
   "entry": "main.lua",
   "worlds": [
     {
-      "id": "tower_foundry",
-      "title": "Tower Foundry",
+      "id": "points",
+      "title": "TCG Tracker",
       "variant": 0,
       "orientation": "landscape",
-      "controls": "action_only",
-      "legacy_score_key": "t0",
-      "menu_accent": "#F781E6"
+      "controls": "tetris",
+      "menu_accent": "#57CFF7",
+      "menu_title": "TCG Tracker"
     }
   ]
 }

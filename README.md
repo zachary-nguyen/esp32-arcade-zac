@@ -2,10 +2,8 @@
 
 A pocket arcade for the **original ESP32 T-Display** (ESP32-D0WD / CH9102 board, 1.14-inch ST7789 screen, two physical buttons). This repository contains both halves of the project:
 
-- **Firmware** — the default `lua-arcade` build ships eleven games across thirteen worlds (the eight original worlds plus Brick Blaster, Beat Rush, Dragon Rider, Penguin Post and Power & Flow) with a local Wi-Fi game library. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
+- **Firmware** — the default `lua-arcade` build ships one built-in Lua package: the TCG point tracker, a two-player 0-9 counter utility (top button scores your opponent's red counter, bottom scores your blue counter, short both-tap resets), plus a local Wi-Fi game library for installing more. The `lilygo-t-display` environment is the native C++ reference build with the original six games. No audio or Bluetooth in either build.
 - **A matching 3D-printable case** (`case/`) with a slim USB-only base and a 602040 LiPo battery base sharing one top cover and three buttons.
-
-![Game menu previews](docs/eight-options-preview.png)
 
 ## Setup
 
@@ -25,13 +23,12 @@ Board-specific behavior (deep sleep, battery sensing, orientation) is configured
 
 ## How to use
 
-- **Cold boot or reset** opens the game menu: press **top** to cycle options (five per page), **bottom** to start the highlighted game. Deep-sleep wake skips the menu and restores the last game's READY screen. Each game shows its control hint there.
-- **Landscape games** (Blocky Bird, Dino Dash, Tower Stack): bottom button is the action — flap, jump, drop.
-- **Portrait games**: Tetris — top/bottom move, short both-button tap rotates, hold both to soft-drop; Space Shooter — top/bottom steer, firing is automatic; Traffic Racer — top/bottom change lanes, driving is automatic; Brick Blaster — steer, serve is automatic.
-- **Inactivity**: 30 seconds without a button press shows the Oscar screensaver (pausing the game); at 60 seconds the display shuts down and the board enters deep sleep. Press **top (GPIO0)** to wake.
+- **Cold boot or reset** opens the game menu: press **top** to cycle options, **bottom** to start the highlighted one. Deep-sleep wake skips the menu and restores the last game's READY screen.
+- **TCG point tracker**: two independent counters, 0-9 each, wrapping back to 0 — **top** adds a point to the **red** counter (right, drawn rotated 180° so the opponent across the table reads it upright), **bottom** adds a point to the **blue** counter (left, upright, yours), and a short **both-button tap** resets both scores to zero (new match). Holding both does nothing. In play the screen is just the two digits — no title, battery, labels or hints. Counter values persist for the power session; after a reboot or deep sleep they restart at 0-0.
+- **Inactivity**: 60 seconds without a button press turns the display off and the board enters deep sleep — there is no screensaver stage, the game simply runs until then. Press **top (GPIO0)** to wake.
 - **Battery gauge** is an approximation from battery voltage (GPIO34, divider on GPIO14, refreshed ~every 10 s); it shows `--` when no valid reading is available.
 
-High scores per world persist in NVS across resets and deep sleep.
+Uploaded games keep per-world high scores in NVS across resets and deep sleep.
 
 ## Develop and upload new games
 

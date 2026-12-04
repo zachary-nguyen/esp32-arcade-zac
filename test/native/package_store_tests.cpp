@@ -40,8 +40,8 @@ void play(PackageStore& store,LuaGameRuntime& lua,uint32_t expectedVersion){
 }
 }
 int main(int argc,char** argv){
-  assert(argc==10);
-  const auto v1=bytes(argv[2]),v2=bytes(argv[3]),invalid=bytes(argv[4]),brick=bytes(argv[5]);
+  assert(argc==6);
+  const auto v1=bytes(argv[2]),v2=bytes(argv[3]),invalid=bytes(argv[4]),builtin=bytes(argv[5]);
   LittleFS.setRoot(argv[1]);PackageStore store;LuaGameRuntime lua(96*1024);
   assert(!store.begin()&&!store.mounted());assert(store.initializeStorage());
   assert(!store.beginUpload(package::MaxBytes+1));
@@ -72,24 +72,24 @@ int main(int argc,char** argv){
   assert(recovery.remove("tap_target"));
   PackageStore final;assert(final.begin());
   assert(final.find("tap_target")==PackageStore::Slots);
-  // Old firmware could install Brick Blaster; the new firmware owns that
-  // package ID. Simulate files already present before the firmware upgrade.
+  // Old firmware could install a tcg_tracker upload; the new firmware owns
+  // that package ID. Simulate files already present before the firmware upgrade.
   auto writeFixture=[](const char* path,const std::vector<uint8_t>& data){
     auto f=LittleFS.open(path,"w"); assert(f&&f.write(data.data(),data.size())==data.size()); f.close();
   };
-  writeFixture("/arcade/p00a.arcade",brick);
-  writeFixture("/arcade/p00b.arcade",brick);
+  writeFixture("/arcade/p00a.arcade",builtin);
+  writeFixture("/arcade/p00b.arcade",builtin);
   // Simulate duplicate slots, including an equal-version duplicate.
   writeFixture("/arcade/p01a.arcade",v1);
   writeFixture("/arcade/p02a.arcade",v2);
   writeFixture("/arcade/p03a.arcade",v2);
   PackageStore upgraded;assert(upgraded.begin());
-  assert(upgraded.find("brick_blaster")==PackageStore::Slots);
+  assert(upgraded.find("tcg_tracker")==PackageStore::Slots);
   assert(!LittleFS.exists("/arcade/p00a.arcade")&&!LittleFS.exists("/arcade/p00b.arcade"));
   assert(upgraded.find("tap_target")==2);play(upgraded,lua,2);
   assert(!LittleFS.exists("/arcade/p01a.arcade")&&!LittleFS.exists("/arcade/p03a.arcade"));
-  assert(!install(upgraded,lua,brick));
-  assert(!upgraded.remove("brick_blaster")&&!upgraded.rollback("brick_blaster"));
+  assert(!install(upgraded,lua,builtin));
+  assert(!upgraded.remove("tcg_tracker")&&!upgraded.rollback("tcg_tracker"));
   assert(!install(upgraded,lua,v2));
   assert(upgraded.remove("tap_target"));
   // Failed duplicate cleanup must never show two entries or allow a delete
@@ -105,17 +105,6 @@ int main(int argc,char** argv){
   assert(cleaned.remove("tap_target"));
   PackageStore empty;assert(empty.begin());
   assert(empty.find("tap_target")==PackageStore::Slots);
-  const char* promoted[]={"beat_rush","dragon_rider","penguin_post","power_flow"};
-  for(int i=0;i<4;++i) {
-    const auto prior=bytes(argv[6+i]);
-    writeFixture("/arcade/p00a.arcade",prior);
-    writeFixture("/arcade/p00b.arcade",prior);
-    PackageStore migrated;assert(migrated.begin());
-    assert(migrated.find(promoted[i])==PackageStore::Slots);
-    assert(!LittleFS.exists("/arcade/p00a.arcade")&&!LittleFS.exists("/arcade/p00b.arcade"));
-    assert(!install(migrated,lua,prior));
-    assert(!migrated.remove(promoted[i])&&!migrated.rollback(promoted[i]));
-  }
   std::cout<<"PASS built-in promotion, duplicate reconciliation and protected delete\n";
   std::cout<<"PASS streamed package install, SHA-256, syntax, duplicate version, failed commit, reboot, rollback, delete recovery, and playable new Lua game\n";
 }

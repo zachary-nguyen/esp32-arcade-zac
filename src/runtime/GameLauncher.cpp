@@ -32,22 +32,7 @@ bool writeScore(const char* name,const char* key,uint32_t value) {
 }
 }
 void GameLauncher::begin() {
-  {
-    Preferences old;
-    if(old.begin("blocky-bird",true)) {
-      for(unsigned i=0;i<2;++i) {
-        char from[8],to[5];
-        snprintf(from,sizeof(from),"best%u",i); snprintf(to,sizeof(to),"b%u",i);
-        const auto score=old.getUInt(from,0);
-        if(score&&!writeScore("blockyarcade",to,score))
-          pending_.remember("blockyarcade",to,score);
-      }
-      old.end();
-    }
-  }
-  seeds_[3]=micros()^0xA463C9EDu;
-  seeds_[4]=micros()^0x5389182Bu;
-  seeds_[5]=micros()^0x9C8D217Bu;
+  // No legacy-score built-ins ship anymore; seed priming is unnecessary.
 }
 Session& GameLauncher::session() {
   return choice_.isBuiltin()?builtins_[choice_.builtin]:users_[choice_.slot];

@@ -11,7 +11,7 @@ HEADER_BYTES = 241
 DIGEST_OFFSET = 33
 WORLD_OFFSET = 65
 WORLD_BYTES = 44
-RESERVED = {"blocky_bird", "dino_dash", "tower_stack", "tetris", "space_shooter", "traffic-racer", "traffic_racer", "brick_blaster", "beat_rush", "dragon_rider", "penguin_post", "power_flow"}
+RESERVED = {"tcg_tracker"}
 ORIENTATIONS = {"landscape": 0, "portrait": 1}
 CONTROLS = {"action_only": 0, "tetris": 1, "shooter": 2, "racing": 3, "rhythm": 4}
 

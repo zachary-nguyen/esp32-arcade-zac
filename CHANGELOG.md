@@ -1,6 +1,17 @@
 # Blocky Arcade changelog
 
 
+## Upcoming — Dedicated TCG point tracker
+
+- Replaced all eleven built-in Lua game packages with a single dedicated utility: the **TCG point tracker** (`games/tcg_tracker/`) — two independent 0-9 counters, one per button, wrapping 9 -> 0; a short both-button tap resets both scores to zero, holding both does nothing.
+- Updated the embedded catalog (`tools/embed_games.py`, `GameCatalog` counts) and the reserved package-ID list (`tools/pack_game.py`, `PackageFormat.h`) to `tcg_tracker`; former built-in IDs are now claimable by uploads.
+- Removed the obsolete built-in seed priming and blocky-bird NVS score migration from `GameLauncher::begin()`; the native C++ reference build and its six games are unchanged.
+- Replaced the Lua-vs-C++ parity, visual-parity, Brick Blaster and Beat Rush test blocks with `test/native/tcg_tracker_tests.cpp` (resume behavior, increments, wrap, chord reset, session export/reload, 3-minute deterministic stress trace) and reworked the package-store fixtures around the `tcg_tracker` ownership and promotion tests.
+- Synced README, CONTRIBUTING, the Lua SDK, Wi-Fi portal and verification docs to the single-game catalog, and removed the old games' preview renders from `docs/` (the Oscar screensaver and architecture previews remain).
+- Cleaned up the tracker's play screen: no title bar, battery, labels or hint bar while playing — just the two large counters (title and battery stay on the ready card). The blue left counter faces the owner; the red right counter is drawn rotated 180° for the player across the table, matching how TCG opponents sit. Button mapping is inverted to match: the top button scores the red across counter, the bottom button scores the blue owner counter.
+- Restyled the digits from seven-segment to a chunky 5x7 dot-matrix scoreboard font — 13px square blocks with a faintly visible unlit grid — which reads more naturally from both sides of the table than mirrored seven-segment shapes.
+- Removed the 30-second Oscar screensaver stage from the Lua app: games now run uninterrupted until the 60-second deep sleep. The native reference build keeps its screensaver.
+
 ## Upcoming — 3D-printable case and README rewrite
 
 - Added the Blocky Arcade 3D-printable case under `case/`: five-part STL plates (USB-only and 602040 battery bases sharing one top and three buttons), individual part STLs, the parametric OpenSCAD source, renders, validation data and a print/assembly/battery-safety guide (`case/README.md`).

@@ -330,7 +330,7 @@ void setup() {
   if(screen==Screen::Normal) drawFrame();
   const uint32_t now=millis();
   idle.begin(now); guardUntil=now+cfg::InputGuardMs; reportedAt=now; clockReset(now);
-  Serial.println("BLOCKY ARCADE / LUA - thirteen built-in worlds + local Wi-Fi packages; no Bluetooth");
+  Serial.println("BLOCKY ARCADE / LUA - TCG point tracker + local Wi-Fi packages; no Bluetooth");
 }
 void loop() {
   uint32_t now=millis();
@@ -341,24 +341,13 @@ void loop() {
   const bool upperDown=topButton.down(),lowerDown=bottomButton.down();
   if(screen!=Screen::Normal) { modalLoop(now,upperEdge,lowerEdge,upperDown,lowerDown); return; }
 
-  const bool saver=idle.phase()==power::Phase::Screensaver;
+  // No screensaver stage: games run uninterrupted until deep sleep is due.
   if(upperEdge||lowerEdge||upperDown||lowerDown) idle.activity(now);
-  if(saver&&(upperEdge||lowerEdge)) { rhythmButtons.reset(); controls.consumeUntilReleased(); drawFrame(); }
-  else handleControl(now,upperEdge,lowerEdge,upperDown,lowerDown);
+  handleControl(now,upperEdge,lowerEdge,upperDown,lowerDown);
   if(screen!=Screen::Normal) return;
 
   now=millis();
-  const auto phase=idle.update(now);
-  if(phase==power::Phase::DeepSleepDue) deepSleep();
-  if(phase!=power::Phase::Awake) {
-    rhythmButtons.reset();
-    if(uint32_t(now-lastFrame)>=cfg::ScreensaverFrameMs) {
-      lastFrame=now;
-      renderer.screensaver(idle.idleMs(now)-cfg::ScreensaverAfterMs,portrait);
-      framebuffer.pushSprite(0,0);
-    }
-    lastTick=micros(); accumulator=0; delay(8); return;
-  }
+  if(idle.update(now)==power::Phase::DeepSleepDue) deepSleep();
   batteryMonitor.update(now);
   if(controls.gameplayPaused()) {
     lastTick=micros(); accumulator=0;

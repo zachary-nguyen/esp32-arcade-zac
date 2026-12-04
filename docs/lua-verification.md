@@ -1,5 +1,9 @@
 # Lua migration verification record
 
+> Historical note: this record predates the removal of the eleven built-in Lua
+> games. The current firmware ships only the TCG point tracker
+> (`games/tcg_tracker/`); the native C++ reference build is unaffected.
+
 ## Tower Stack host check
 
 Source revisions: native StackGame.cpp blob a484a58d297c3ed223a5d36129d82a12a8450658 and Lua main.lua blob 2658711a6af6270887867972ed452fef059aba24. Both files plus their native headers were reproduced byte-for-byte from GitHub and their Git blob hashes matched.

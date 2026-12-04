@@ -45,7 +45,6 @@ int main() {
   EmptyCatalog empty;GameCatalog catalog(empty);LuaGameRuntime vm(80*1024);Graphics g;
   for(uint8_t i=0;i<GameCatalog::BuiltinWorlds;++i) {
     GameChoice c{};assert(catalog.get(i,c)&&c.isBuiltin());
-    if(c.builtin<7) continue; // Original games already have dedicated runtime tests.
     std::printf("Testing built-in %s / %s\n",c.packageId,c.worldId);std::fflush(stdout);
     Source source(c);assert(vm.load(source)==Result::Ok);
     StartContext ctx{};std::strcpy(ctx.world.id,c.worldId);ctx.world.variant=c.variant;
