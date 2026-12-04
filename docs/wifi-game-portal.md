@@ -28,7 +28,8 @@ The lilygo-t-display target is the original silent C++ reference build.
 
 ## 2. Test the built-in tracker
 
-Cold boot highlights option 1 (TCG Tracker) at the top of page 1. Top cycles,
+Cold boot highlights option 1 (TCG Tracker) at the top of page 1, with the
+four First Pick duels below it. Top cycles,
 bottom selects and starts; press reset to return to the menu. The tracker is
 landscape: top adds one point to the red counter (right, drawn rotated
 180° so the player across the table reads it upright), bottom adds one
@@ -117,6 +118,9 @@ error. The session is not intended as a public distribution service.
 - [ ] Verify physical flash/PSRAM and boot the lua-arcade build.
 - [ ] Play the built-in TCG tracker: per-player increments, 9 -> 0 wrap,
   both-button reset chord, ignored held chord, resume-from-ready behavior.
+- [ ] Play all four first-pick duels (High Card, Coin Clash, Hot Potato,
+  Texas Hold'em): start/replay on either button, chord immunity, winner
+  banner readable from the winning player's seat, automatic tie redeals.
 - [ ] Check the five-minute inactivity deep sleep, wake-to-READY, the both-button reset chord, and reset-to-menu behavior.
 - [ ] Test Wi-Fi session on laptop and iPhone: captive popup and direct URL,
   file picker, success/error messages, disconnect, re-entry.

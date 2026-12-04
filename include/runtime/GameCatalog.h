@@ -20,7 +20,7 @@ struct GameChoice {
 };
 class GameCatalog {
 public:
-  static constexpr uint8_t BuiltinWorlds=1, BuiltinPackages=1;
+  static constexpr uint8_t BuiltinWorlds=5, BuiltinPackages=2;
   explicit GameCatalog(const IInstalledCatalog& store):store_(store){}
   uint8_t count() const;
   bool get(uint8_t index,GameChoice& choice) const;

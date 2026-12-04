@@ -13,15 +13,16 @@ public:
 int main() {
   EmptyCatalog empty;
   GameCatalog catalog(empty);
-  const char* titles[]={"TCG TRACKER"};
-  const char* keys[]={"points"};
-  const char* ids[]={"points"};
-  const char* packages[]={"tcg_tracker"};
-  const uint8_t groups[]={0};
-  const uint8_t icons[]={6};
-  const uint32_t colors[]={0x57CFF7};
-  const ControlProfile profiles[]={ControlProfile::Tetris};
-  assert(catalog.count()==1&&GameCatalog::BuiltinPackages==1);
+  const char* titles[]={"TCG TRACKER","HIGH CARD","COIN CLASH","HOT POTATO","TEXAS HOLD'EM"};
+  const char* keys[]={"points","high_card","coin_clash","hot_potato","holdem"};
+  const char* ids[]={"points","high_card","coin_clash","hot_potato","holdem"};
+  const char* packages[]={"tcg_tracker","first_pick","first_pick","first_pick","first_pick"};
+  const uint8_t groups[]={0,1,1,1,1};
+  const uint8_t icons[]={6,7,7,7,7};
+  const uint32_t colors[]={0x57CFF7,0xF9D477,0xB7CDE4,0xFF8658,0x53E3DB};
+  const ControlProfile profiles[]={ControlProfile::Tetris,ControlProfile::Tetris,
+    ControlProfile::Tetris,ControlProfile::Tetris,ControlProfile::Tetris};
+  assert(catalog.count()==5&&GameCatalog::BuiltinPackages==2);
   for(uint8_t i=0;i<catalog.count();++i) {
     GameChoice c{};
     assert(catalog.get(i,c)&&c.isBuiltin()&&c.builtin==groups[i]&&c.icon==icons[i]);
@@ -37,5 +38,5 @@ int main() {
     assert(c.start&&c.end>c.start&&c.end-c.start<=32768);
     assert(catalog.find(c.packageId,c.worldId)==i);
   }
-  std::cout<<"PASS generated built-in metadata retains the TCG Tracker menu entry\n";
+  std::cout<<"PASS generated built-in metadata retains all five built-in menu entries\n";
 }

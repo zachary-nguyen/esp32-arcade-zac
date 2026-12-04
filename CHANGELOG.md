@@ -1,6 +1,12 @@
 # Blocky Arcade changelog
 
 
+## Upcoming — First Pick duels
+
+- Added a second built-in Lua package, `games/first_pick/`, with four fair (50/50) first-player rituals as menu worlds: **High Card** (cut-the-deck flip, ties redraw), **Coin Clash** (device-assigned faces), **Hot Potato** (seeded fuse; the loser is decided first and the animation performs it) and **Texas Hold'em** (two hole cards per player, flop/turn/river board reveal, best-five-of-seven evaluation with automatic chopped-pot redeals). Any button starts or replays; winner banners read from each player's seat; chords are ignored.
+- Added a die menu icon (code 7) for the duel rows and a `first_pick_tests.cpp` regression harness wired into `run_lua_spike.sh`: per-world lifecycle, chord immunity, session round-trip, incompatible-session rejection, Hold'em winner/score consistency and 120-seed fairness sweeps.
+- Synced README, the portal guide and the package README.
+
 ## Upcoming — TCG menu branding
 
 - Rebranded the shared game-menu header from BLOCKY / ARCADE to a TCG / TRACKER wordmark (the native reference build shares the header and follows along).

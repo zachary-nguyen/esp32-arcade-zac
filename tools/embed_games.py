@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 
 # Stable menu / seed / icon order. The remaining metadata lives in manifests.
-PACKAGES = ("tcg_tracker",)
+PACKAGES = ("tcg_tracker", "first_pick")
 ORIENTATION = {"landscape": "Landscape", "portrait": "Portrait"}
 CONTROLS = {"action_only": "ActionOnly", "tetris": "Tetris", "shooter": "Shooter", "racing": "Racing", "rhythm": "Rhythm"}
 # Row icon codes drawn by menuGameIcon (src/Renderer.cpp). 0-5 mirror the
-# native game::GameId sprites; 6 is the TCG tracker's two-counter glyph.
-ICON = {"tracker": 6}
+# native game::GameId sprites; 6 is the TCG tracker, 7 the first-pick die.
+ICON = {"tracker": 6, "die": 7}
 
 
 def rgb565(value):
